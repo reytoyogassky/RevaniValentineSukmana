@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Revani ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Intro Screen */
+        #introScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 50%, #0a0a0a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        #introScreen.hidden {
+            opacity: 0;
+            transform: scale(1.2);
+            pointer-events: none;
+        }
+
+        .flower-container {
+            position: relative;
+            cursor: pointer;
+            animation: floatFlower 3s ease-in-out infinite;
+        }
+
+        @keyframes floatFlower {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .flower {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .petal {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(135deg, #ff6bb5 0%, #ffc3e1 100%);
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom right;
+            opacity: 0;
+            animation: petalGrow 2s ease-out forwards;
+            box-shadow: 0 0 20px rgba(255, 107, 181, 0.5);
+        }
+
+        @keyframes petalGrow {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-45deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(var(--rotation));
+            }
+        }
+
+        .petal:nth-child(1) { --rotation: 0deg; animation-delay: 0s; }
+        .petal:nth-child(2) { --rotation: 72deg; animation-delay: 0.1s; }
+        .petal:nth-child(3) { --rotation: 144deg; animation-delay: 0.2s; }
+        .petal:nth-child(4) { --rotation: 216deg; animation-delay: 0.3s; }
+        .petal:nth-child(5) { --rotation: 288deg; animation-delay: 0.4s; }
+
+        .flower-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffeb3b 0%, #ffd700 100%);
+            border-radius: 50%;
+            z-index: 10;
+            animation: centerGlow 2s ease-out 0.5s forwards;
+            opacity: 0;
+            box-shadow: 0 0 30px rgba(255, 235, 59, 0.8);
+        }
+
+        @keyframes centerGlow {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .flower.blooming .petal {
+            animation: petalBloom 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes petalBloom {
+            0% {
+                transform: scale(1) rotate(var(--rotation));
+            }
+            50% {
+                transform: scale(1.3) rotate(calc(var(--rotation) + 20deg));
+            }
+            100% {
+                transform: scale(1.5) rotate(calc(var(--rotation) + 15deg));
+                opacity: 0;
+            }
+        }
+
+        .flower.blooming .flower-center {
+            animation: centerExplode 1.5s ease-out forwards;
+        }
+
+        @keyframes centerExplode {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(3);
+                opacity: 0;
+            }
+        }
+
+        .intro-text {
+            position: absolute;
+            bottom: 100px;
+            text-align: center;
+            width: 100%;
+            opacity: 0;
+            animation: fadeInText 1s ease-out 1s forwards;
+        }
+
+        @keyframes fadeInText {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .intro-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            background: linear-gradient(135deg, #ff6bb5, #ffc3e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .intro-text p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1em;
+            letter-spacing: 2px;
+        }
+
+        /* Main Content */
+        #mainContent {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        #mainContent.visible {
+            opacity: 1;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 105, 180, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 192, 203, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            background: linear-gradient(135deg, #ff6bb5, #ffc3e1, #ffb3d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 107, 181, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 107, 181, 0.8));
+            }
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2em;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 60px 0;
+            perspective: 1000px;
+        }
+
+        .photo-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(255, 107, 181, 0.1), rgba(138, 43, 226, 0.1));
+            border-radius: 20px;
+            padding: 3px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .photo-card:hover::before {
+            left: 100%;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 60px rgba(255, 107, 181, 0.4);
+        }
+
+        .photo-inner {
+            width: 100%;
+            height: 100%;
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .content-card {
+            background: rgba(20, 20, 30, 0.5);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 181, 0.1), transparent);
+            transition: left 0.8s;
+        }
+
+        .content-card:hover::before {
+            left: 100%;
+        }
+
+        .content-card:hover {
+            border-color: rgba(255, 107, 181, 0.5);
+            box-shadow: 0 10px 50px rgba(255, 107, 181, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            color: #ff6bb5;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-title span {
+            font-size: 1.2em;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .list-item {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            padding: 20px;
+            margin: 15px 0;
+            background: rgba(255, 107, 181, 0.05);
+            border-left: 3px solid #ff6bb5;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .list-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #ff6bb5, #ba68e8);
+            border-radius: 15px 0 0 15px;
+        }
+
+        .list-item:hover {
+            background: rgba(255, 107, 181, 0.1);
+            transform: translateX(10px);
+            box-shadow: -5px 5px 30px rgba(255, 107, 181, 0.2);
+        }
+
+        .list-item strong {
+            color: #ffc3e1;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .message-section {
+            background: linear-gradient(135deg, rgba(255, 107, 181, 0.1), rgba(186, 104, 232, 0.1));
+            border: 1px solid rgba(255, 107, 181, 0.3);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-section::before {
+            content: '💕';
+            position: absolute;
+            font-size: 15em;
+            opacity: 0.03;
+            top: -20px;
+            right: -20px;
+            transform: rotate(-15deg);
+        }
+
+        .message-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            color: #ff6bb5;
+            margin-bottom: 30px;
+        }
+
+        .message-text {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            text-align: justify;
+            position: relative;
+            z-index: 1;
+        }
+
+        .message-text strong {
+            color: #ffc3e1;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .footer-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            background: linear-gradient(135deg, #ff6bb5, #ffc3e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .heart-icon {
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            color: #ff6bb5;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 181, 0.6));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            opacity: 0;
+            animation: floatUp 8s infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .floating-hearts:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .floating-hearts:nth-child(2) { left: 30%; animation-delay: 2s; }
+        .floating-hearts:nth-child(3) { left: 50%; animation-delay: 4s; }
+        .floating-hearts:nth-child(4) { left: 70%; animation-delay: 6s; }
+        .floating-hearts:nth-child(5) { left: 90%; animation-delay: 1s; }
+
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(255, 107, 181, 0.9), rgba(186, 104, 232, 0.9));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 30px rgba(255, 107, 181, 0.5);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 40px rgba(255, 107, 181, 0.7);
+        }
+
+        .music-control.playing {
+            animation: pulse-music 1.5s infinite;
+        }
+
+        @keyframes pulse-music {
+            0%, 100% {
+                box-shadow: 0 5px 30px rgba(255, 107, 181, 0.5);
+            }
+            50% {
+                box-shadow: 0 5px 40px rgba(255, 107, 181, 0.8), 0 0 0 10px rgba(255, 107, 181, 0.1);
+            }
+        }
+
+        .music-icon {
+            font-size: 24px;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .content-card {
+                padding: 30px 20px;
+            }
+            
+            .message-section {
+                padding: 30px 20px;
+            }
+
+            .music-control {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .music-icon {
+                font-size: 20px;
+            }
+
+            .flower {
+                width: 150px;
+                height: 150px;
+            }
+
+            .petal {
+                width: 60px;
+                height: 90px;
+            }
+
+            .flower-center {
+                width: 45px;
+                height: 45px;
+            }
+
+            .intro-text h2 {
+                font-size: 1.5em;
+            }
+
+            .intro-text p {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intro Screen -->
+    <div id="introScreen">
+        <div class="flower-container" id="flowerContainer">
+            <div class="flower" id="flower">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="flower-center"></div>
+            </div>
+        </div>
+        <div class="intro-text">
+            <h2>Klik Bunga untuk Membuka</h2>
+            <p>PESAN SPESIAL UNTUKMU</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent">
+        <!-- Audio Background -->
+        <audio id="bgMusic" loop>
+            <source src="assets/music.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Music Control Button -->
+        <div class="music-control" id="musicControl">
+            <span class="music-icon" id="musicIcon">🎵</span>
+        </div>
+
+        <div class="stars" id="stars"></div>
+        
+        <div class="floating-hearts">💖</div>
+        <div class="floating-hearts">💕</div>
+        <div class="floating-hearts">💗</div>
+        <div class="floating-hearts">💝</div>
+        <div class="floating-hearts">💘</div>
+
+        <div class="container">
+            <div class="hero">
+                <h1>Revani Valentine Sukmana</h1>
+                <p>PESAN SPESIAL UNTUKMU</p>
+            </div>
+
+            <div class="photo-gallery">
+                <div class="photo-card">
+                    <div class="photo-inner" style="background-image: url('assets/img/1.jpeg'); background-size: cover; background-position: center; font-size: 0;"></div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-inner" style="background-image: url('assets/img/2.jpeg'); background-size: cover; background-position: center; font-size: 0;"></div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-inner" style="background-image: url('assets/img/3.jpeg'); background-size: cover; background-position: center; font-size: 0;"></div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-inner" style="background-image: url('assets/img/4.jpeg'); background-size: cover; background-position: center; font-size: 0;"></div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-inner" style="background-image: url('assets/img/5.jpeg'); background-size: cover; background-position: center; font-size: 0;"></div>
+                </div>
+                <div class="photo-card">
+                    <div class="photo-inner" style="background-image: url('assets/img/6.jpeg'); background-size: cover; background-position: center; font-size: 0;"></div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><span>🚫</span> Larangan</h2>
+                <div class="list-item">
+                    <strong>1.</strong> Jangan lupa sama diri sendiri yaa ree
+                </div>
+                <div class="list-item">
+                    <strong>2.</strong> Jangan tinggalin aing yaa kalo ada apa-apa bilang
+                </div>
+                <div class="list-item">
+                    <strong>3.</strong> Jangan terlalu mikirin yang gapasti ree, semua pasti ada jalannya yaa
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="card-title"><span>✨</span> Permintaan</h2>
+                <div class="list-item">
+                    <strong>1.</strong> Bahagia terus yaa ree
+                </div>
+                <div class="list-item">
+                    <strong>2.</strong> Aing mau kita tumbuh bareng ree, kita saling, kita berkembang anjayy
+                </div>
+            </div>
+
+            <div class="message-section">
+                <h2>💌 Pesan</h2>
+                <p class="message-text">
+                    Aing bangga banget sama maneh ree. Aing tau maneh udah melewati berbagai hal di hidup maneh ree. Tapi aing juga mau kita tumbuh bareng saling dukung, saling belajar, jg saling dorong buat jadi lebih baik.
+                </p>
+                <p class="message-text">
+                    Aing ga minta maneh jadi gimana-gimana, cuma aing mau urang sama-sama berproses, sama-sama berkembang, dan sama-sama saling jaga sampai mungkin nanti kita mencapai apa yang kita inginkan ree, karena aing yakin bahwa sekarang waktunya buat kita untuk mempersiapkan apa-apa yang mau kita capai ree.
+                </p>
+                <p class="message-text">
+                    <strong>Ohhh satu lagi ree,</strong><br>
+                    Kalo gaada aing, jaga diri yaa ree di lingkungan maneh yang kaya gituu.
+                </p>
+            </div>
+
+            <div class="footer">
+                <p class="footer-text">
+                    Made With 💖 Reytoygssky
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Intro Animation
+        const introScreen = document.getElementById('introScreen');
+        const mainContent = document.getElementById('mainContent');
+        const flowerContainer = document.getElementById('flowerContainer');
+        const flower = document.getElementById('flower');
+
+        flowerContainer.addEventListener('click', function() {
+            // Add blooming animation
+            flower.classList.add('blooming');
+            
+            // Wait for bloom animation to complete, then transition to main content
+            setTimeout(() => {
+                introScreen.classList.add('hidden');
+                setTimeout(() => {
+                    mainContent.classList.add('visible');
+                    // Try to play music after user interaction
+                    const bgMusic = document.getElementById('bgMusic');
+                    bgMusic.play().catch(e => console.log('Autoplay prevented'));
+                }, 500);
+            }, 1500);
+        });
+
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Music Control
+        const bgMusic = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = true;
+        bgMusic.volume = 0.5;
+
+        musicControl.addEventListener('click', function() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.textContent = '🎵';
+                musicControl.classList.remove('playing');
+            } else {
+                bgMusic.play();
+                musicIcon.textContent = '🎶';
+                musicControl.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        });
+    </script>
+</body>
+</html>
